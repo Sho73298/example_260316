@@ -6,19 +6,10 @@ conda create -n rnaseq_core \
   samtools \
   stringtie
 
-conda activate rnaseq_core
-
-
-conda deactivate
-
-
 conda create -n deeptools_env \
   -c conda-forge -c bioconda \
   python=3.9 \
   deeptools
-
-conda activate deeptools_env
-
 
 conda activate rnaseq_core
 trim_galore sample.fastq
