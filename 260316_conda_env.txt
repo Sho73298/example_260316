@@ -12,7 +12,20 @@ conda create -n deeptools_env \
   deeptools
 
 conda activate rnaseq_core
-trim_galore sample.fastq
+
+mkdir -p ~/rnaseq_project
+cd ~/rnaseq_project
+
+mkdir -p trimmed_fastq
+
+for r1 in raw_fastq/*_1.fastq.gz
+do
+    r2=${r1/_1.fastq.gz/_2.fastq.gz}
+    trim_galore --paired \
+        --output_dir trimmed_fastq \
+        $r1 $r2
+done
+
 hisat2 -x genome -U sample_trimmed.fq -S sample.sam
 samtools sort sample.sam -o sample.bam
 stringtie sample.bam -o sample.gtf
