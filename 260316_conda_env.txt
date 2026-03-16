@@ -1,0 +1,32 @@
+conda create -n rnaseq_core \
+  -c conda-forge -c bioconda \
+  python=3.9 \
+  trim-galore \
+  hisat2 \
+  samtools \
+  stringtie
+
+conda activate rnaseq_core
+
+
+conda deactivate
+
+
+conda create -n deeptools_env \
+  -c conda-forge -c bioconda \
+  python=3.9 \
+  deeptools
+
+conda activate deeptools_env
+
+
+conda activate rnaseq_core
+trim_galore sample.fastq
+hisat2 -x genome -U sample_trimmed.fq -S sample.sam
+samtools sort sample.sam -o sample.bam
+stringtie sample.bam -o sample.gtf
+conda deactivate
+
+conda activate deeptools_env
+bamCoverage -b sample.bam -o sample.bw
+conda deactivate
